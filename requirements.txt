@@ -1,0 +1,26 @@
+# Detection pipeline
+ultralytics>=8.0.0
+supervision>=0.21.0
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+scipy>=1.11.0; python_version >= "3.9"
+scipy==1.10.0; python_version < "3.9"
+
+# API server
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+sqlalchemy>=2.0.0
+pydantic>=2.0.0
+httpx>=0.27.0
+
+# Testing
+pytest>=8.0.0
+pytest-cov>=5.0.0
+pytest-asyncio>=0.23.0
+anyio>=4.0.0
+httpx>=0.27.0
+
+# Dashboard / utilities
+rich>=13.0.0
+python-multipart>=0.0.9
+aiofiles>=23.0.0

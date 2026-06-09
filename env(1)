@@ -1,0 +1,45 @@
+# Store Intelligence — Environment Configuration
+# Copy this to .env and adjust as needed.
+# Never commit real secrets to version control.
+
+# ── Store Identity ─────────────────────────────
+STORE_ID=STORE_BLR_002
+CAMERA_ID=CAM_ENTRY_01
+
+# ── API ────────────────────────────────────────
+API_HOST=0.0.0.0
+API_PORT=8000
+
+# ── Database ───────────────────────────────────
+# SQLite file path inside the container (mapped to ./data/ on host)
+DATABASE_URL=sqlite:////app/data/store_intelligence.db
+
+# ── Pipeline ───────────────────────────────────
+# Video to process (relative to project root)
+VIDEO_PATH=dataset/sample.mp4
+
+# Skip every N frames to reduce CPU load:
+# 0 = process every frame
+# 1 = process every other frame (50% load)
+# 2 = process every 3rd frame (33% load)
+FRAME_SKIP=0
+
+# YOLOv8 model variant:
+# yolov8n.pt = nano (fastest, less accurate)  ← recommended for hackathon
+# yolov8s.pt = small
+# yolov8m.pt = medium
+YOLO_MODEL=yolov8n.pt
+
+# Confidence threshold for person detection (0.0–1.0)
+DETECTION_CONFIDENCE=0.45
+
+# ── API ingestion endpoint (used by pipeline to POST events) ───────────────────
+INGEST_URL=http://api:8000/events/ingest
+
+# ── Logging ────────────────────────────────────
+LOG_LEVEL=INFO
+
+# ── Anomaly thresholds ─────────────────────────
+QUEUE_SPIKE_THRESHOLD=5        # alert if queue depth exceeds this
+CONVERSION_DROP_THRESHOLD=0.10 # alert if conversion rate drops below 10%
+STALE_FEED_MINUTES=10          # health check: warn if no events for this long
